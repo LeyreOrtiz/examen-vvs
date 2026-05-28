@@ -58,4 +58,14 @@ class RestaurantTest extends TestCase
         $this->assertEquals('El plato seleccionado no existe', $result);
     }
 
+    /**
+     * @test
+     */
+    public function testGivenDeleteInstructionWithTheOnlyDishInTheListReturnsThatTheListIsEmpty(){
+        $restaurant = new Restaurant();
+        $restaurant->handle('añadir agua 2');
+        $result = $restaurant->handle('eliminar agua');
+        $this->assertEquals('La comanda ha sido vaciada', $result);
+    }
+
 }
