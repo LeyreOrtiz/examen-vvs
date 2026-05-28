@@ -21,6 +21,10 @@ class Restaurant
                 return 'La comanda ha sido vaciada';
             }
         }
+        elseif(strcasecmp($instructionAction, 'vaciar')===0) {
+            $this->dishes = [];
+            return 'La comanda ha sido vaciada';
+        }
 
         if(count($instructionSplitted) > 2){
             $quantity = (int)$instructionSplitted[2];

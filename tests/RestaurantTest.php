@@ -81,17 +81,6 @@ class RestaurantTest extends TestCase
     /**
      * @test
      */
-   /* public function testGivenDeleteInstructionWithAnExistDishReturnsTheCommandWithoutThatDish(){
-        $restaurant = new Restaurant();
-        $restaurant->handle('añadir agua 2');
-        $restaurant->handle('añadir pizza');
-        $result = $restaurant->handle('eliminar pizza');
-        $this->assertEquals('agua x2 | Total: 6.00', $result);
-    }*/
-
-    /**
-     * @test
-     */
     public function testGivenEmptyInstructionReturnsDescriptivePhrase(){
         $restaurant = new Restaurant();
         $restaurant->handle('añadir agua 2');
@@ -99,6 +88,5 @@ class RestaurantTest extends TestCase
         $result = $restaurant->handle('vaciar');
         $this->assertEquals('La comanda ha sido vaciada', $result);
     }
-
 
 }
