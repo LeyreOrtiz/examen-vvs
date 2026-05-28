@@ -23,7 +23,15 @@ class Restaurant
             return 'El plato seleccionado no existe en el menú';
         }
 
-        return $dish . " x" . $quantity . " | Total: " . number_format($quantity*$price, 2);
+        if (isset($this->dishes[$dish])) {
+            $this->dishes[$dish] = $this->dishes[$dish] + $quantity;
+        } else {
+            $this->dishes[$dish] = $quantity;
+        }
+        $totalQuantity = $this->dishes[$dish];
+        $totalPrice = $price * $totalQuantity;
+
+        return $dish . " x" .  $totalQuantity . " | Total: " . number_format($totalPrice, 2);
     }
 
 }
