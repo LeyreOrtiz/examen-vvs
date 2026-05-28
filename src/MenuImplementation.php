@@ -13,7 +13,6 @@ class MenuImplementation implements Menu
         elseif($dish === 'agua'){
             return 3.00;
         }
-
-        return 0.00;
+        return null;
     }
 }
