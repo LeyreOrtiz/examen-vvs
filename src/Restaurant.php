@@ -4,6 +4,7 @@ namespace Leyre\ExamenVvs;
 
 class Restaurant
 {
+    private $dishes = [];
     public function handle(string $instruction): string
     {
         $menu = new MenuImplementation();

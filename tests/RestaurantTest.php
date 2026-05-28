@@ -36,4 +36,15 @@ class RestaurantTest extends TestCase
         $this->assertEquals('pizza x2 | Total: 20.00', $result);
     }
 
+    /**
+     * @test
+     */
+    public function testGivenSequentialAddInstructionsWithTwoDishesReturnsTheDishesWithTheTotalPrice()
+    {
+        $restaurant = new Restaurant();
+        $restaurant->handle('añadir pizza');
+        $result = $restaurant->handle('añadir pizza 3');
+        $this->assertEquals('pizza x4 | Total: 40.00', $result);
+    }
+
 }
