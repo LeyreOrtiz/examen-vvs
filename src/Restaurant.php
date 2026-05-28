@@ -6,7 +6,7 @@ class Restaurant
 {
     public function handle(string $instruction): string
     {
-        return " ";
+        return $instruction;
     }
 
 }
