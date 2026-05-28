@@ -11,6 +11,14 @@ class Restaurant
         $instructionSplitted = explode(' ', $instruction);
         $instructionAction = $instructionSplitted[0];
         $dish = $instructionSplitted[1];
+
+        if($instructionAction === 'eliminar') {
+            if (!isset($this->dishes[$dish])) {
+                return 'El plato seleccionado no existe';
+            }
+            unset($this->dishes[$dish]);
+        }
+
         if(count($instructionSplitted) > 2){
             $quantity = (int)$instructionSplitted[2];
         }
