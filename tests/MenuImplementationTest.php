@@ -14,7 +14,7 @@ class MenuImplementationTest extends TestCase
     {
         $menu = new MenuImplementation();
         $result = $menu->getPrice('pizza');
-        $this->assertEquals(10.0, $result);
+        $this->assertEquals(10.00, $result);
     }
 
 
