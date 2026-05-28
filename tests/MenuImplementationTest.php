@@ -17,5 +17,14 @@ class MenuImplementationTest extends TestCase
         $this->assertEquals(10.00, $result);
     }
 
+    /**
+     * @test
+     */
+    public function testGivenWaterDishReturnsPriceThree(){
+        $menu = new MenuImplementation();
+        $result = $menu->getPrice('agua');
+        $this->assertEquals(3.00, $result);
+    }
+
 
 }
