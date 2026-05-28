@@ -25,13 +25,6 @@ class Restaurant
             $this->dishes = [];
             return 'La comanda ha sido vaciada';
         }
-        $totalPrice = 0;
-        foreach ($this->dishes as $dishCommand => $quantityCommand) {
-            $priceDishCommand = $menu->getPrice($dishCommand);
-            $totalPrice += $quantityCommand * $priceDishCommand;
-        }
-
-
 
         if(count($instructionSplitted) > 2){
             $quantity = (int)$instructionSplitted[2];
@@ -52,8 +45,11 @@ class Restaurant
         }
 
         $command = [];
+        $totalPrice = 0;
         foreach ($this->dishes as $dishCommand => $quantityCommand) {
             $command[] = $dishCommand . ' x' . $quantityCommand;
+            $priceDishCommand = $menu->getPrice($dishCommand);
+            $totalPrice += $quantityCommand * $priceDishCommand;
         }
         $commandString = implode(', ', $command);
 
