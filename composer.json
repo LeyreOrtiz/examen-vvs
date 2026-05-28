@@ -1,0 +1,23 @@
+{
+    "name": "leyre/examen-vvs",
+    "require-dev": {
+        "phpunit/phpunit": "^12.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Leyre\\ExamenVvs\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "authors": [
+        {
+            "name": "LeyreOrtiz",
+            "email": "ortiz.161784@e.unavarra.es"
+        }
+    ],
+    "require": {}
+}
