@@ -20,7 +20,7 @@ class ShoppingListTest extends TestCase
     /**
      * @test
      */
-    public function givenAddInstructionWithQuantityEqualTwoReturnsProductWithTwo(){
+    public function testGivenAddInstructionWithQuantityEqualTwoReturnsProductWithTwo(){
         $shopping = new ShoppingList();
         $result = $shopping->handle('añadir pan 2');
         $this->assertEquals('pan x2', $result);
