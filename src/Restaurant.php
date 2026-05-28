@@ -12,7 +12,7 @@ class Restaurant
         $instructionAction = $instructionSplitted[0];
         $dish = $instructionSplitted[1];
 
-        if($instructionAction === 'eliminar') {
+        if(strcasecmp($instructionAction, 'eliminar')===0) {
             if (!isset($this->dishes[$dish])) {
                 return 'El plato seleccionado no existe';
             }
