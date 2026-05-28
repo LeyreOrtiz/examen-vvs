@@ -39,10 +39,17 @@ class Restaurant
         } else {
             $this->dishes[$dish] = $quantity;
         }
-        $totalQuantity = $this->dishes[$dish];
-        $totalPrice = $price * $totalQuantity;
 
-        return $dish . " x" .  $totalQuantity . " | Total: " . number_format($totalPrice, 2);
+        $command = [];
+        $totalPrice = 0;
+        foreach ($this->dishes as $dishCommand => $quantityCommand) {
+            $command[] = $dishCommand . ' x' . $quantityCommand;
+            $priceDishCommand = $menu->getPrice($dishCommand);
+            $totalPrice += $quantityCommand * $priceDishCommand;
+        }
+        $commandString = implode(', ', $command);
+
+        return $commandString . " | Total: " . number_format($totalPrice, 2);
     }
 
 }

@@ -67,5 +67,15 @@ class RestaurantTest extends TestCase
         $result = $restaurant->handle('eliminar agua');
         $this->assertEquals('La comanda ha sido vaciada', $result);
     }
+    /**
+     * @test
+     */
+    public function testGivenTwoAddInstructionsWithDifferentDishesReturnsThatDishesWithTheTotalPrice()
+    {
+        $restaurant = new Restaurant();
+        $restaurant->handle('añadir agua 2');
+        $result = $restaurant->handle('añadir pizza 3');
+        $this->assertEquals('agua x2, pizza x3 | Total: 36.00', $result);
+    }
 
 }
