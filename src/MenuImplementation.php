@@ -10,6 +10,10 @@ class MenuImplementation implements Menu
         if($dish === 'pizza'){
             return 10.00;
         }
-        return 0.0;
+        elseif($dish === 'agua'){
+            return 3.00;
+        }
+
+        return 0.00;
     }
 }
