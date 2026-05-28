@@ -47,4 +47,15 @@ class RestaurantTest extends TestCase
         $this->assertEquals('pizza x3 | Total: 30.00', $result);
     }
 
+    /**
+     * @test
+     */
+    public function testGivenDeleteInstructionWithAnNotExistDishReturnsADesciptivePhrase()
+    {
+        $restaurant = new Restaurant();
+        $restaurant->handle('añadir agua 2');
+        $result = $restaurant->handle('eliminar pizza');
+        $this->assertEquals('El plato seleccionado no existe', $result);
+    }
+
 }
