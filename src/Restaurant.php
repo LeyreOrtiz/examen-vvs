@@ -17,6 +17,9 @@ class Restaurant
                 return 'El plato seleccionado no existe';
             }
             unset($this->dishes[$dish]);
+            if(empty($this->dishes)) {
+                return 'La comanda ha sido vaciada';
+            }
         }
 
         if(count($instructionSplitted) > 2){
