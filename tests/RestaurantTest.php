@@ -33,7 +33,7 @@ class RestaurantTest extends TestCase
     {
         $restaurant = new Restaurant();
         $result = $restaurant->handle('añadir pizza');
-        $this->assertEquals('pizza x1', $result);
+        $this->assertEquals('pizza x1 | Total: 10.00', $result);
     }
 
 }

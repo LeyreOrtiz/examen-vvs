@@ -10,10 +10,11 @@ class Restaurant
         $instructionSplitted = explode(' ', $instruction);
         $instructionAction = $instructionSplitted[0];
         $dish = $instructionSplitted[1];
-        if($menu->getPrice($dish) === null){
+        $price = $menu->getPrice($dish);
+        if($price === null){
             return 'El plato seleccionado no existe en el menú';
         }
-        return $instruction;
+        return $dish . " x1 | Total: " . number_format($price, 2);
     }
 
 }
