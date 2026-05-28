@@ -26,4 +26,14 @@ class RestaurantTest extends TestCase
         $this->assertEquals('El plato seleccionado no existe en el menú', $result);
     }
 
+    /**
+     * @test
+     */
+    public function testGivenAddInstructionWithAnExistDishReturnsTheDishWithItPrice()
+    {
+        $restaurant = new Restaurant();
+        $result = $restaurant->handle('añadir pizza');
+        $this->assertEquals('pizza x1', $result);
+    }
+
 }
