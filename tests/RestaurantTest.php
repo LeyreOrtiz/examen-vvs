@@ -17,4 +17,13 @@ class RestaurantTest extends TestCase
         $this->assertEquals('añadir pizza', $result);
     }
 
+    /**
+     * @test
+     */
+
+    public function ()
+    {
+
+    }
+
 }
