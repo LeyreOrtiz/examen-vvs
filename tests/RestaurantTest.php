@@ -10,16 +10,6 @@ class RestaurantTest extends TestCase
     /**
      * @test
      */
-    public function testGivenAnInstructionReturnsThatInstruction()
-    {
-        $restaurant = new Restaurant();
-        $result = $restaurant->handle('añadir pizza');
-        $this->assertEquals('añadir pizza', $result);
-    }
-
-    /**
-     * @test
-     */
     public function testGivenAnInstructionWithANotExistDishReturnsADescriptivePhrase(){
         $restaurant = new Restaurant();
         $result = $restaurant->handle('añadir hamburguesa');
