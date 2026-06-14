@@ -20,7 +20,7 @@ class MenuImplementationTest extends TestCase
     /**
      * @test
      */
-    public function testGivenWaterDishReturnsPriceThree(){
+    public function testGivenWaterDishReturnsThree(){
         $menu = new MenuImplementation();
         $result = $menu->getPrice('agua');
         $this->assertEquals(3.00, $result);
@@ -29,7 +29,7 @@ class MenuImplementationTest extends TestCase
     /**
      * @test
      */
-    public function testGivenWaterDishReturnsPriceTwo(){
+    public function testGivenNonExistentDishReturnsNull(){
         $menu = new MenuImplementation();
         $result = $menu->getPrice('lechuga');
         $this->assertEquals(null, $result);
